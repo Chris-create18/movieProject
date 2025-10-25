@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="movieStyle.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 MOVIE GENRE SELECTOR</title>
+
+    <style>
+        .body {
+            background-color: rgb(10, 40, 67);
+            color: aliceblue;
+            justify-content: center;
+             height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #28253b, #4cacf1, #13d79c, #a782ff);
+             background-size: 400% 400%;
+             animation: gradientBG 15s ease infinite;
+        }
+
+      
+
+        .header {
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            background-color:#0B132B;
+            color: #FFFFFF;
+            padding: 10px;
+            justify-items: center;
+            border-radius: 20px;
+            margin-top: 20px;
+            text-shadow: #00FFFF 0px 0px 5px;
+            
+         }
+
+         .movie-container {
+            text-align: center;
+           background-color: #0b202c;
+           padding: 20px;
+           border-radius: 5px;
+           width: 300px;
+           box-shadow: rgb(154, 235, 175) 0px 0px 20px;
+
+         }
+         .genre-box {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+         }
+
+        
+
+         .btn:hover {
+            text-decoration:none;
+            color:cornflowerblue;
+        }
+
+        .btn {
+            color: rgb(0, 0, 0);
+            background-color: rgb(255, 255, 255);
+            padding: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            font-weight: bolder;
+            background-color:rgb(42, 108, 230) ;
+            padding: 2px;
+            color:black;
+        }
+
+        .response-box {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            color: black;
+        }
+
+       
+
+        input[type="text"] {
+            padding: 8px;
+            width: 250px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button.submit-btn {
+            padding:10px 15px;
+            margin-left: 10px;
+            background-color: cornflowerblue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 7px;
+        }
+
+        button.submit-btn:hover {
+            background-color: rgb(70, 130, 180);
+        }
+
+        #responseMessage {
+            margin-top: 20px;
+            font-weight: bolder;
+            font-size: 18px;
+            color: rgb(0, 0, 0);
+        }
+
+      .btn {
+        color: #fff;
+        background:#00FFFF;
+        border: none;
+        padding: 12px 24px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(120, 221, 255, 0.608);
+        transition: all 0.3s ease;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+}
+
+    .btn:hover {
+        transform: scale(1.1) rotate(-1deg);
+        background: greenyellow;
+        box-shadow: 0 8px 25px rgba(106, 90, 205, 0.5);
+        color: #fff;
+}
+
+    
+
+
+
+         
+    </style>
+</head>
+<body class="body">
+
+    <div class="header">
+        <h1>WELCOME USER!! 🎬 WELCOME TO OUR MOVIE GENRE SELECTOR..</h1> 
+        <h2>We are here to give suggestion movies for each genre you choose below 👇</h2>
+
+   </div> <br> <br>
+
+   <div class="genre-box">
+   <div class="movie-container">
+         <h3>🎬 CHOOSE MOVIE  YOUR GENRE HERE!</h3> <br>
+     
+        <a href="pages/sci-fi.html"><button class="btn">👽Sci-Fi</button></a> <br> <br>
+         <a href="pages/action.html"><button class="btn">🎬Action</button></a> <br> <br>
+         <a href="pages/romance.html"><button class="btn">😘Romance</button></a> <br> <br>
+         <a href="pages/horror.html"><button class="btn">👻Horror</button></a> <br> <br>
+         <a href="pages/aboutus.html">About Us 👈</a> <br> <br>
+    </div>
+
+   </div>
+
+      <div class="response-box">
+        <h3>💬 Tell us what you think about our page!</h3>
+
+        <input type="text" id="userName" placeholder="Enter your name"><br> <br>
+        <input type="number" id="userAge" placeholder="Enter your age"><br> <br>
+        <textarea id="userFeedback" rows="3" placeholder="Type your feedback here..."></textarea><br>
+
+        <button class="submit-btn" onclick="submitFeedback()">Submit</button>
+
+        <div id="responseMessage"></div>
+    </div>
+    <br><br>
+
+    <div class="footer">
+        <p>@GROUP PROJECT CCS 101 | Northbridge & Southbridge group |</p>
+    </div>
+
+    <script>
+        function submitFeedback() {
+            const name = document.getElementById("userName").value.trim();
+            const age = document.getElementById("userAge").value.trim();
+            const feedback = document.getElementById("userFeedback").value.trim();
+            const responseDiv = document.getElementById("responseMessage");
+
+            if (name === "" || age === "" || feedback === "") {
+                responseDiv.innerHTML = "<span style='color: red;'>⚠️ Please fill out all fields before submitting!</span>";
+            } else {
+                responseDiv.innerHTML = `
+                    <p>🧍‍♂️ <strong>Name:</strong> ${name}</p>
+                    <p>🎂 <strong>Age:</strong> ${age}</p>
+                    <p>💬 <strong>Your Feedback:</strong> ${feedback}</p>
+                    <p style="color: green;">🎉 Thank you, ${name}, for your feedback! We appreciate your time. 🎬</p>
+                `;
+
+                // clear fields after submission
+                document.getElementById("userName").value = "";
+                document.getElementById("userAge").value = "";
+                document.getElementById("userFeedback").value = "";
+            }
+        }
+    </script>
+</body>
+</html>
